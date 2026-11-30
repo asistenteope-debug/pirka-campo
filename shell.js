@@ -132,6 +132,14 @@
     d.querySelectorAll('head style').forEach(s => document.head.appendChild(s));
     const scripts = [...d.body.querySelectorAll('script')].map(s => s.textContent); d.body.querySelectorAll('script').forEach(s => s.remove());
     [...d.body.children].forEach(n => document.body.appendChild(n));
+    const fix = document.createElement('style'); // ajustes de presentación propios de la app instalada
+    fix.textContent = '.hero{padding-bottom:30px!important}.lista{margin-top:16px!important}' +
+      '.bar{visibility:hidden;transform:translateY(calc(100% + env(safe-area-inset-bottom) + 60px))!important}' +
+      '.bar.on{visibility:visible;transform:none!important}' +
+      '#offl{visibility:hidden;transform:translate(-50%,calc(-100% - env(safe-area-inset-top) - 30px))!important}' +
+      '#offl.on{visibility:visible;transform:translate(-50%,0)!important}' +
+      '.toast:not(.on){visibility:hidden}';
+    document.head.appendChild(fix);
     $('#pk-shell').classList.add('oculto'); montada = true;
     for (const code of scripts) { try { (0, eval)(code); } catch (e) { console.error(e); } }
   }
