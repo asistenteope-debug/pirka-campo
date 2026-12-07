@@ -20,7 +20,12 @@ html,body{margin:0;background:#eef1f5;font:16px/1.4 -apple-system,BlinkMacSystem
 #pk-shell h1{margin:18px 0 6px;font-size:26px;letter-spacing:-.3px}
 #pk-shell p{margin:0 auto 22px;max-width:320px;color:#b9cbe0;font-size:15px}
 #pk-shell button{border:0;border-radius:14px;padding:15px 22px;font:inherit;font-weight:800;background:#fff;color:#0e2238;box-shadow:0 6px 18px rgba(0,0,0,.25);min-width:240px}
-#pk-shell .err{margin-top:16px;color:#ffc9bd;font-size:13.5px;max-width:320px}
+#pk-shell button.sec{display:block;margin:12px auto 0;background:rgba(255,255,255,.13);color:#fff;box-shadow:none}
+#pk-shell button.lnk{display:block;margin:14px auto 0;background:none;color:#b9cbe0;box-shadow:none;font-weight:700;padding:10px}
+#pk-shell button:disabled{opacity:.6}
+#pk-shell form{display:grid;gap:10px;width:280px;margin:0 auto}
+#pk-shell input{font:inherit;height:50px;border:0;border-radius:14px;padding:0 16px;background:#fff;color:#14202e;box-sizing:border-box;width:100%}
+#pk-shell .err{margin:16px auto 0;color:#ffc9bd;font-size:13.5px;max-width:320px}
 #pk-shell .spin{width:34px;height:34px;border-radius:50%;border:4px solid rgba(255,255,255,.2);border-top-color:#ffb15e;animation:pkg .8s linear infinite;margin:20px auto 0}
 @keyframes pkg{to{transform:rotate(360deg)}}
 #pk-con{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 92px);transform:translateX(-50%);z-index:90;display:none;align-items:center;gap:10px;background:#fff;color:#0e2238;border-radius:22px;padding:8px 8px 8px 14px;box-shadow:0 10px 28px rgba(14,34,56,.3);font-size:13.5px;font-weight:700;white-space:nowrap}
