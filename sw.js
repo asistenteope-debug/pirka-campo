@@ -1,6 +1,6 @@
 // Pirka Campo: guarda el programa en el teléfono para que abra sin señal.
 // Los datos (proyectos, registros pendientes) los guarda la app en el almacenamiento local, no aquí.
-const CACHE = 'pirka-campo-v6';
+const CACHE = 'pirka-campo-v7';
 const ARCHIVOS = ['./', './index.html', './shell.js', './config.js', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {

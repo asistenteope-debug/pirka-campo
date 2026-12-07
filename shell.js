@@ -58,7 +58,7 @@
       if (p.snap != null) await guardaTxt('s-' + p.id, p.mod, p.snap); else p.snap = tiene['s-' + p.id].txt;
       if (p.tmod) { if (p.tar != null) await guardaTxt('t-' + p.id, p.tmod, p.tar); else p.tar = tiene['t-' + p.id].txt; }
     }
-    LS.set('conocidos', r.proyectos.map(p => p.id)); limpiarDatos(r.proyectos.flatMap(p => ['s-' + p.id, 't-' + p.id]));
+    LS.set('conocidos', r.proyectos.map(p => p.id)); limpiarDatos(r.proyectos.flatMap(p => p.tmod ? ['s-' + p.id, 't-' + p.id] : ['s-' + p.id]));
     return r;
   });
   const uno = async id => { const r = await todo(10000), p = r.proyectos.find(x => x.id === id); if (!p) throw new Error('Este proyecto no está publicado para campo o no tienes permiso.'); return { r, p }; };
