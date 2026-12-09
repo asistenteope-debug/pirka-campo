@@ -215,7 +215,7 @@
   };
   const escribe = fn => async (...a) => { const r = await fn(...a); memo.delete('todo'); return r; };
   const remoto = {
-    async listar() { const r = await todo(3000); return { usuario: r.usuario, proyectos: r.proyectos.map(p => ({ id: p.id, nombre: p.nombre, codigo: p.codigo, generado: p.generado, por: p.por, etapas: p.etapas })) }; },
+    async listar() { const r = await todo(3000); return { usuario: r.usuario, firma: r.firma, proyectos: r.proyectos.map(p => ({ id: p.id, nombre: p.nombre, codigo: p.codigo, generado: p.generado, por: p.por, etapas: p.etapas })) }; },
     async leer(id) { const { r, p } = await uno(id); return { usuario: r.usuario, snap: p.snap, pend: p.pend, apend: p.apend || [] }; },
     async tareo(id) { const { p } = await uno(id); return { tar: p.tar || '', pend: p.tpend || [] }; },
     guardar: escribe((id, etapa, avances) => srv('guardar', { id, etapa, avances })),
