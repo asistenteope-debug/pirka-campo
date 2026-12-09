@@ -223,6 +223,8 @@
     guardarAlmacen: escribe((id, mov) => srv('guardarAlmacen', { id, mov })),
     guardarFoto: (id, foto) => srv('guardarFoto', { id, foto }, 120000),
     guardarAsiento: escribe((id, asiento) => srv('guardarAsiento', { id, asiento }, 120000)),
+    informe: (id, inf, mod) => srv('informe', { id, inf, mod }, 120000),
+    guardarInforme: (id, cambio) => srv('guardarInforme', { id, cambio }, 120000),
     cuenta: () => { const x = LS.get('ses') || {}; return { nombre: x.nombre || '', usuario: x.usuario || '' }; },
     async salir() { try { await srv('salir', {}, 10000); } catch (_) { } LS.del('ses'); LS.set('salio', 1); LS.del('conocidos'); LS.del('correo'); try { await caches.delete(DATOS); } catch (_) { } }
   };
